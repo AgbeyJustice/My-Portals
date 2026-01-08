@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ZOA TRACK Booking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+  :root{
+    --brand:#1da383; --accent:#0066cc; --green:#00d084;
+    --bg:#f7f9fc; --card:#ffffff; --text:#1f2937; --muted:#667085; --border:#e5e7eb;
+    --dark:#0b1226;
+  }
+  html{font-size: 18px;} /* Reduced from 25px */
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);font-size:1rem;line-height:1.4}
+
+  header{background:var(--brand);color:#fff;padding:1.5rem 1rem;text-align:center;border-bottom:3px solid var(--accent)} /* Reduced padding */
+  header h1{margin:0;font-size:1.5rem} /* Reduced from clamp(2.2rem,5vw,3.2rem) */
+  header nav a{color:#fff;text-decoration:none;margin:0 .5rem;font-size:.9rem}
+
+  main{width:100%;padding:1.5rem} /* Reduced from 3rem */
+  h2{text-align:center;margin-bottom:1.5rem;font-size:1.3rem;color:#0c3470} /* Reduced size */
+
+  .panel{
+    background:var(--card);border:1px solid var(--border);border-radius:12px;
+    padding:1.5rem;width:100%;max-width:1000px;margin:0 auto; /* Added max-width, reduced padding */
+    box-shadow:0 4px 12px rgba(16,24,40,.05) /* Reduced shadow */
+  }
+
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-bottom:1rem} /* Reduced gap, min width */
+  label{display:block;font-size:.9rem;color:var(--muted);margin:.2rem 0 .3rem;font-weight:500} /* Smaller */
+  input, select, textarea{
+    width:100%;padding:.6rem .8rem;border-radius:8px;border:1px solid var(--border);background:#fff;font-size:.95rem
+  } /* Reduced padding and size */
+  textarea{min-height:100px;resize:vertical} /* Reduced height */
+
+  .actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem;justify-content:center}
+  .btn{
+    display:inline-block;padding:.6rem 1rem;border-radius:8px;border:1px solid transparent;
+    font-weight:600;cursor:pointer;text-decoration:none;font-size:.95rem;transition:all .2s
+  } /* Reduced padding */
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#0052a3}
+  .btn-accent{background:var(--brand);color:#fff}
+  .btn-accent:hover{background:#1a8f72}
+
+  footer{background:var(--dark);color:#dbe0ff;padding:1.5rem;text-align:center;margin-top:2rem;border-top:3px solid var(--accent)}
+  footer p{margin:.3rem 0;font-size:.9rem}
+
+  #priceDisplay{margin-top:.3rem;font-weight:600;color:#0c3470;font-size:.95rem}
+  #status{margin-top:.8rem;text-align:center;min-height:1.5rem;font-size:.9rem}
+
+  @media (max-width:640px){
+    .actions{flex-direction:column}
+    .btn{width:100%}
+    .panel{padding:1rem}
+    main{padding:1rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ZOA TRACK - Booking Form</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="index.html#catalog">Equipment</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Reserve Your Equipment</h2>
+  <div class="panel">
+    <form id="bookingForm" novalidate>
+      <div class="row">
+        <div>
+          <label for="equipment">Equipment</label>
+          <select id="equipment" required>
+            <option value="">Select equipment</option>
+            <option>Articulated Truck 40T</option>
+            <option>Backhoe Loader</option>
+            <option>Compactor</option>
+            <option>Motor Grader</option>
+            <option>Hydraulic Excavator 20T</option>
+            <option>Wheel Excavator</option>
+            <option>Excavator with Hammer</option>
+            <option>Long Boom Excavator</option>
+            <option>Mini Excavator</option>
+            <option>Track Dozer D6</option>
+            <option>Wheel Loader 3.5m³</option>
+            <option>Hammer Backhoe</option>
+            <option>Forklift 5T</option>
+            <option>Flat Trailer</option>
+            <option>Truck & Semi-trailer</option>
+            <option>Lowbed Trailer</option>
+            <option>Water Truck</option>
+          </select>
+          <div id="priceDisplay"></div>
+        </div>
+        <div>
+          <label for="duration">Estimated Hours</label>
+          <input type="number" id="duration" min="1" required placeholder="e.g. 8">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="location">Location</label>
+          <input type="text" id="location" placeholder="Project site / address" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="start">Start Date</label>
+          <input type="date" id="start" required>
+        </div>
+        <div>
+          <label for="end">End Date</label>
+          <input type="date" id="end" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Your name" required>
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="+233 ..." required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+        <div>
+          <label for="company">Company (optional)</label>
+          <input type="text" id="company" placeholder="Company name">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="payment">Payment method</label>
+          <select id="payment" name="payment" required>
+            <option value="">Select payment</option>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="Mobile Money">Mobile Money</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="notes">Additional Notes</label>
+      <textarea id="notes" placeholder="Special instructions"></textarea>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Submit Booking</button>
+        <a class="btn btn-accent" href="index.html">Back to Home</a>
+      </div>
+
+      <p id="status" class="note"></p>
+    </form>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 ZOA TRACK — All rights reserved.</p>
+  <p>Dzowulu Yard, Accra | +233 24 401 5949</p>
+</footer>
+
+<script>
+/* ---- Load prices from localStorage ---- */
+function loadPrices(){
+  return JSON.parse(localStorage.getItem("EQUIPMENT_PRICES")) || {};
+}
+
+/* ---- UI elements ---- */
+const equipmentSelect = document.getElementById('equipment');
+const priceDisplay = document.getElementById('priceDisplay');
+const form = document.getElementById('bookingForm');
+const statusEl = document.getElementById('status');
+
+/* ---- Show price when equipment changes ---- */
+equipmentSelect.addEventListener("change", () => {
+  const selected = equipmentSelect.value;
+  const prices = loadPrices();
+  priceDisplay.textContent = prices[selected]
+    ? `Daily Rate: GHS ${prices[selected].toLocaleString()}`
+    : '';
+});
+
+/* ---- Prefill equipment from query (?eq=Name) ---- */
+(function prefillFromQuery(){
+  const params = new URLSearchParams(window.location.search);
+  const eqParam = params.get('eq');
+  if (!eqParam) return;
+
+  const options = Array.from(equipmentSelect.options).map(o=>o.value);
+  if (options.includes(eqParam)) {
+    equipmentSelect.value = eqParam;
+    equipmentSelect.dispatchEvent(new Event('change'));
+  }
+})();
+
+/* ---- Form submit ---- */
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const booking = {
+    id: "B" + Date.now(),
+    equipment: document.getElementById('equipment').value,
+    duration: document.getElementById('duration').value,
+    location: document.getElementById('location').value.trim(),
+    start: document.getElementById('start').value,
+    end: document.getElementById('end').value,
+    name: document.getElementById('name').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    company: document.getElementById('company').value.trim(),
+    payment: document.getElementById('payment').value,
+    notes: document.getElementById('notes').value.trim(),
+    status: "Pending",
+    date: new Date().toISOString()
+  };
+
+  // Basic validation
+  if (!booking.equipment || !booking.duration || !booking.location || !booking.start || !booking.end || !booking.name || !booking.phone || !booking.email || !booking.payment) {
+    statusEl.textContent = "Please fill out all required fields.";
+    statusEl.style.color = "#c0392b";
+    return;
+  }
+
+  // Validate dates
+  const startDate = new Date(booking.start);
+  const endDate = new Date(booking.end);
+  if (endDate < startDate) {
+    statusEl.textContent = "End date must be after start date.";
+    statusEl.style.color = "#c0392b";
+    return;
+  }
+
+  // Save to localStorage
+  const bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+  bookings.push(booking);
+  localStorage.setItem("bookings", JSON.stringify(bookings));
+
+  // Mirror to admin activity
+  const adminActivity = JSON.parse(localStorage.getItem("adminActivity")) || [];
+  adminActivity.push({
+    type: "booking",
+    message: `New booking: ${booking.id} — ${booking.name} • ${booking.equipment} • ${booking.location}`,
+    timestamp: new Date().toISOString()
+  });
+  localStorage.setItem("adminActivity", JSON.stringify(adminActivity));
+
+  // Get price for confirmation
+  const prices = loadPrices();
+  const dailyRate = prices[booking.equipment] || 0;
+
+  // Redirect to confirmation page with query params
+  const params = new URLSearchParams({
+    id: booking.id,
+    equipment: booking.equipment,
+    duration: booking.duration,
+    location: booking.location,
+    start: booking.start,
+    end: booking.end,
+    name: booking.name,
+    phone: booking.phone,
+    email: booking.email,
+    company: booking.company,
+    payment: booking.payment,
+    notes: booking.notes,
+    status: booking.status,
+    dailyRate: dailyRate
+  });
+
+  window.location.href = "booking-confirmation.html?" + params.toString();
+});
+
+/* ---- Set default dates (today and tomorrow) ---- */
+const today = new Date().toISOString().split('T')[0];
+const tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 1);
+const tomorrowStr = tomorrow.toISOString().split('T')[0];
+
+document.getElementById('start').value = today;
+document.getElementById('start').min = today;
+document.getElementById('end').value = tomorrowStr;
+document.getElementById('end').min = today;
+
+/* ---- Listen for price updates from admin ---- */
+window.addEventListener('storage', (e) => {
+  if (e.key === 'EQUIPMENT_PRICES') {
+    const selected = equipmentSelect.value;
+    if (selected) {
+      equipmentSelect.dispatchEvent(new Event('change'));
+    }
+  }
+});
+</script>
+
+</body>
+</html>
